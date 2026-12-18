@@ -46,7 +46,9 @@ function landing(result) {
     <div class="rules">${result ? `<div><b>You</b>${state.you.hull}/15 Hull</div>
       <div><b>${state.you.score} &nbsp;–&nbsp; ${state.rival.score}</b>Final score</div>
       <div><b>Corsair</b>${state.rival.hull}/15 Hull</div>` :
-      `<div><b>↓ Ebb</b>Low card wins</div><div><b>◇ Slack</b>Suit, then closest to 5</div><div><b>↑ Flood</b>High card wins</div>`}</div>
+      `<div><b>↓ Ebb</b>Low card wins</div>
+       <div><b>◇ Slack</b>Suit, then closest to 5</div>
+       <div><b>↑ Flood</b>High card wins</div>`}</div>
     <button class="action start" data-act="start">${result?'Play again':'Set sail'} <span>➜</span></button>
     <button class="link" data-act="${result?'title':'help'}">${result?'Return to title':'How to play'}</button>
     <div class="hotkeys"><kbd>Space</kbd> ${result?'Play again':'Start'} &nbsp; ◆ &nbsp; <kbd>M</kbd> Sound</div>
@@ -115,8 +117,9 @@ function preview(i) {
   if (!hint) return;
   const c = state.you.hand[i];
   const other = state.rival.play;
-  const event = [c?.event,other.event].filter(Number.isInteger).sort()[0];
-  const note = event != null ? events[event]+' · '+effects[event] : '';
+  // Event IDs follow handbook priority. Lighthouse is zero, a valid event.
+  const priority = Math.min(c?.event ?? Infinity, other.event ?? Infinity);
+  const note = Number.isFinite(priority) ? `${events[priority]} · ${effects[priority]}` : '';
   hint.innerHTML = !c ? `<b>Choose your card</b><span class="separator">◆</span>${note || 'Hover to preview the clash'}` :
     `${note?note+' &nbsp; | &nbsp; ':''}${outcome(predict(state,c),true)}`;
 }
