@@ -1,0 +1,120 @@
+*{box-sizing:border-box}
+:root{--ink:#13293d;--gold:#c59b43;--light:#f2d28b;--red:#b84a39;--teal:#2a7b76;--ivory:#fff5db}
+body{margin:0;background:#0a1925;color:var(--ink);font:18px Georgia,'Times New Roman',serif;overflow:hidden}
+#stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;margin:-360px -640px;overflow:hidden;background:radial-gradient(ellipse,#fff4cf 10%,#f1deb2 68%,#d4ae73)}
+#chart,#chart>svg,.landing,.sea,.frame{position:absolute;inset:0;pointer-events:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:3px solid #dd8d25;outline-offset:3px}
+svg{display:block;width:100%}
+.icon{width:1.35em;height:1.35em;display:inline-block;vertical-align:middle}
+.etch{stroke:var(--ivory);stroke-width:2;fill:none}
+.cut{fill:var(--ivory);stroke:none}
+kbd{font:600 14px Arial;padding:3px 6px;border:1px solid;border-radius:5px}
+nav{position:absolute;top:11px;right:28px;display:flex;gap:13px}
+nav button{background:var(--ink);color:var(--light);border:1px solid var(--gold);font-size:23px;font-weight:bold;width:36px;height:36px;border-radius:50%}
+nav .icon{width:21px;height:21px}
+nav button:hover,header button:hover,.link:hover{color:white}
+.action{background:linear-gradient(#ba4c38,#963323);font-weight:bold;color:var(--ivory);border:1px solid #622d1a;box-shadow:inset 0 0 0 2px #edbc6b,0 3px 0 #682f1a,0 5px 8px #3b1d1440;border-radius:7px;transition:filter .16s,translate .16s}
+.action:hover{filter:brightness(1.16);translate:0 -2px}
+.action:active{translate:0 2px}
+.landing{text-align:center;isolation:isolate;pointer-events:auto}
+.sea{z-index:-1}.frame{inset:14px;border:4px double #996d2f;border-bottom-color:var(--light)}
+.fleet{display:flex;justify-content:space-between;position:absolute;inset:201px -12px auto}
+.fleet svg{width:384px;filter:drop-shadow(0 4px 1px #14252e44)}
+.crest{position:relative;margin:30px auto 0;width:157px;color:#825524}
+.crest .icon{position:absolute;inset:37px;background:var(--ink);color:var(--light);padding:9px;width:83px;height:83px;border-radius:50%;border:4px double var(--light);--ivory:#13293d}
+.eyebrow,header strong,.played strong,.legend b,.deck strong{font:bold 15px Arial;letter-spacing:3px;text-transform:uppercase}
+.eyebrow{margin:4px auto;color:#863522;letter-spacing:5px}
+.eyebrow:before,.eyebrow:after,header strong:before,header strong:after{content:'✦';margin:0 14px;color:#936329}
+h1{margin:3px auto 0;line-height:1.08;text-transform:uppercase;font-size:104px;letter-spacing:4px;text-shadow:0 2px #ffefbc,0 5px #ae813b}
+.motto{font:bold italic 24px Georgia;margin:12px 0 0}
+.rules{margin:29px auto;width:612px;height:96px;background:#fff2cfde;display:grid;grid-template-columns:1fr 1.34fr 1fr;align-items:center;position:relative;border:4px double #a77b3b;box-shadow:0 4px 12px #69391928;font-size:18px}
+.rules div{line-height:24px}.rules div+div{border-left:1px solid #b6965d}
+.rules b{display:block;font-size:24px;margin-bottom:7px}
+.rules div:first-child b,.defeat h1{color:#9e3528}
+.rules div:last-child b,.victory h1{color:#145f5e}
+.victory .rules div:first-child b,.defeat .rules div:first-child b{color:#145f5e}
+.victory .rules div:last-child b,.defeat .rules div:last-child b{color:#9e3528}
+.start{position:relative;width:288px;height:66px;font-size:27px;text-transform:uppercase;letter-spacing:3px}
+.start span{font-size:21px;margin-left:10px}
+.link,.hotkeys{color:var(--ivory);position:relative;text-shadow:0 2px 3px #13293d}
+.link{display:block;margin:17px auto 0;background:#13293df5;padding:6px 20px 10px;border-radius:24px;text-decoration:underline;text-underline-offset:5px;font-size:21px;font-weight:bold}
+.hotkeys{position:absolute;bottom:32px;left:50%;translate:-50%;padding:10px 20px;background:#13293df5;border-radius:20px;font:16px Arial;color:#ffedc5}
+header{position:relative;background:linear-gradient(100deg,#102638,#1a384a,#102638);height:58px;border-bottom:4px double var(--gold);box-shadow:0 3px 6px #5b381944;color:#f8e6b5;display:flex;align-items:center;padding:0 29px;justify-content:space-between}
+header button:first-child{font-weight:bold;font-size:24px;letter-spacing:2px;text-transform:uppercase}
+header .icon{color:var(--light);margin-right:5px}
+header strong{position:absolute;left:50%;translate:-50%;font:bold 19px Georgia;letter-spacing:3px}
+header strong:before,header strong:after{color:var(--gold)}
+.restart{margin-right:116px;font-size:17px}
+.restart kbd{margin-left:5px}
+.opponent{display:flex;position:absolute;justify-content:center;top:66px;left:0;right:0;gap:13px}
+.back{width:69px;height:95px;background:repeating-linear-gradient(45deg,#ffffff0d 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,#ffffff0d 0 1px,transparent 1px 6px),#15384a;border-radius:6px;border:2px solid #ffecbc;color:#ecc673;box-shadow:0 0 0 1px #806028,0 4px 6px #3f29184d}
+.opponent .back{width:66px;height:91px}.opponent .back:nth-child(1){transform:rotate(-9deg) translateY(10px)}
+.opponent .back:nth-child(2){transform:rotate(-4deg) translateY(2px)}
+.opponent .back:nth-child(4){transform:rotate(4deg) translateY(2px)}
+.opponent .back:nth-child(5){transform:rotate(9deg) translateY(10px)}
+.dial{position:absolute;width:290px;left:495px;top:159px;text-align:center;filter:drop-shadow(0 5px 4px #422b1e58)}
+.lead{position:absolute;top:261px;left:61px;width:168px;background:var(--ink);color:#ffe8ab;border:3px double var(--gold);border-radius:6px;line-height:32px;font-size:18px;font-weight:bold;--ivory:var(--ink)}
+.lead .icon{margin-right:3px}
+.you{--team:#1c6968}
+.rival{--team:#a73d2f}
+.panel{position:absolute;width:203px;top:247px;background:linear-gradient(90deg,#ebd199,#ffedc5 20% 80%,#ebd199);border:4px double #8f6426;box-shadow:0 4px 9px #60402545;padding:0 15px 16px;border-radius:6px}
+.panel.you{left:48px}
+.panel.rival{right:48px}
+.panel svg{position:absolute;width:220px;left:-12px;bottom:calc(100% + 1px)}
+.panel h2{background:var(--team);margin:-6px -30px 10px;line-height:42px;text-transform:uppercase;letter-spacing:3px;font-size:20px;color:var(--ivory);text-align:center;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);border-block:3px double var(--light)}
+.stats,.points,.hull{display:flex;align-items:baseline;justify-content:space-between}
+.stats strong{font-size:19px}
+.stats b{font: bold 24px Arial}
+.stats small{font-size:17px;color:#544836}
+.hull{height:13px;gap:2px;margin:5px auto 8px}
+.hull i{background:#ccb58a;width:100%;height:100%;border-radius:2px}
+.points{margin:9px 4px 0}
+.points i{transform:rotate(45deg);width:14px;height:14px;border:1px solid #977037;background:#e5d0a4}
+.panel i.full{background:var(--team);border-color:var(--team)}
+.played{position:absolute;top:202px;text-align:center;width:146px}
+.played.you{left:315px}
+.played.rival{right:315px}
+.played strong{display:block;white-space:nowrap;margin-inline:-30px;color:var(--team);margin-bottom:12px;letter-spacing:1.6px;font-size:15px}
+.slot{height:195px;border:2px dashed #885f30a6;border-radius:12px;background:#85633310;color:#765631;font-weight:bold;padding-top:47px}
+.slot .icon{display:block;margin:0 auto 12px;width:60px;height:60px;opacity:.75}
+.won .card{box-shadow:0 0 0 3px var(--team),0 0 0 5px #ffea9b,0 7px 13px #49311462}
+.card{width:138px;height:178px;position:relative;display:block;background:radial-gradient(ellipse at 53% 42%,#fffcf0 32%,#fff7de 62%,#efd7a1);border:1px solid #9f7432;box-shadow:0 4px 0 #bfa26d,0 6px 8px #57351255;border-radius:11px;transition:translate .18s,box-shadow .18s}
+.card:before,.card:after{content:'';position:absolute;inset:5px;border:2px solid var(--gold);border-radius:7px;pointer-events:none}
+.card:after{inset:9px;border-width:1px;border-radius:4px}
+.suit0{color:#163959}.suit1{color:#b44232}.suit2{color:#995e13}.suit3{color:#127372}.suit4{color:#6b4167;background:radial-gradient(ellipse,#fff9e8 30%,#f5d7ac)}
+.rank,.shift,.art,.name,.key{position:absolute;z-index:1}
+.rank{top:8px;left:15px;font:bold 43px/1 Georgia}
+.shift{right:15px;top:16px;font:bold 20px Arial}
+.art{width:80px;height:80px;left:50%;translate:-50%;top:24%;background:radial-gradient(circle,transparent 58%,#bc934b55 59%,transparent 62%)}
+.art .icon{width:100%;height:100%}
+.name{left:0;right:0;bottom:29px;font-weight:bold;font-size:17px;font-variant:small-caps;letter-spacing:1.5px}
+.key{bottom:-5px;left:50%;translate:-50%;width:29px;height:29px;background:var(--ink);color:#ffedba;border:2px solid #d1a455;border-radius:50%;font:bold 16px/25px Arial}
+.card.suit4 .name{font: bold 16px Georgia;letter-spacing:0}.played .card{width:146px;height:195px;animation:arrive .26s ease-out}
+.played .rank{font-size:49px}
+.played .art{width:94px;height:94px;top:25%}
+.played .name{bottom:19px;font-size:19px;letter-spacing:1px}
+@keyframes arrive{from{transform:translateY(-12px) rotate(-4deg);opacity:.4}}
+.hand{position:absolute;top:530px;left:0;right:0;display:flex;justify-content:center;gap:19px}
+.hand button:hover,.hand button:focus-visible{translate:0 -9px;box-shadow:0 4px 0 #bfa26d,0 9px 14px #57351277,0 0 0 3px var(--teal)}
+.legend,.deck{position:absolute;text-align:center}
+.legend{left:37px;top:585px;width:180px;background:#fae8bcdb;padding:12px 0 16px;border-block:3px double #b08946}
+.legend b{display:block;margin-bottom:12px}
+.deck{right:83px;top:552px}
+.deck .back{margin:auto;box-shadow:2px 2px #916735,4px 4px #ffefb7,6px 6px #916735,8px 8px #ffefb7,10px 10px #916735,11px 12px 8px #442e1c6e}
+.deck strong{display:block;margin-top:18px;letter-spacing:1.5px}
+.bar{position:absolute;top:460px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px;height:53px;background:linear-gradient(90deg,#102739e8,#13293d 28% 72%,#102739e8);border-block:4px double var(--gold);color:var(--ivory);font-size:19px}
+.separator{font-size:13px;color:var(--gold);margin:0 18px}
+.bar b{color:#ffe2a0}
+.bar .you{color:#84e0c5}
+.bar .rival{color:#ff9c88}
+.bar .action{height:39px;padding:0 17px;font-size:18px;margin-bottom:3px}
+.bar kbd{margin-left:8px;padding:1px 4px}
+dialog{position:absolute;inset:0;margin:auto;width:690px;background:#fff0cb;border:6px double #ad7a2c;color:var(--ink);padding:20px 34px;box-shadow:0 12px 48px #0008;font:18px/1.38 Georgia}
+dialog::backdrop{background:#081c2cbb}
+dialog h2{text-align:center;margin:0;font-size:32px}
+dialog p{margin:13px 0}
+dialog .action{display:block;margin:16px auto 4px;padding:9px 26px}
+.events{display:grid;gap:5px;grid-template-columns:1fr 1.25fr;font-size:16px}
+.events .icon{margin-right:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
